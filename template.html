@@ -1,139 +1,151 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美股市场强弱 | US Equity Monitor</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股市场观察 · US Equity Market Monitor</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1422;--box:#131f31;--text:#ebf1fa;--muted:#a7b8cd;--line:#293a52;--a:#6be1cb;--y:#ffca78;--b:#8baeff;--r:#ff9699}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.57 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:30px 22px 52px}h1{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:9px 0}h2{margin:0 0 8px;font-size:20px}p{margin:6px 0 10px}.muted,small{color:var(--muted)}.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--a)}.toolbar,.statrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{margin:17px 0}.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0;gap:10px}.stat,.panel,.summary{background:var(--box);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.stat strong{font-size:23px;font-variant-numeric:tabular-nums;display:block}.stat small{display:block}.summary{border-left:3px solid var(--a)}.panel{margin:10px 0}.tag{border:1px solid var(--line);border-radius:24px;padding:3px 10px;color:var(--muted);font-size:12px}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.legend{font-size:13px;min-height:1.65em;color:var(--muted);font-variant-numeric:tabular-nums}.swatch{display:inline-block;width:9px;height:9px;border-radius:9px;margin:0 4px 0 10px}.swatch:first-child{margin-left:0}svg{width:100%;height:auto;display:block;touch-action:pan-y}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}button,.file{background:#1a2a40;border:1px solid #354c66;border-radius:8px;padding:7px 12px;color:var(--text);font:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--a);color:#0a1920;font-weight:720}.file input{position:absolute;opacity:0;width:1px}button:focus-visible,.file:focus-within{outline:2px solid var(--a)}a{color:#a9ceff}.note{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0;color:var(--muted)}.rowline{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rowline div{background:#101b2b;padding:10px;border-radius:8px}.chip{padding:2px 7px;border:1px solid #59706d;border-radius:6px;color:var(--a)}summary{cursor:pointer}.status{font-size:13px;color:var(--muted);min-height:1.5em}.cursorread{position:sticky;top:0;z-index:2;background:#142338;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;color:#d6e7fb}.stem{stroke:#9bafca;stroke-dasharray:4 4;opacity:.7}.grid{stroke:var(--line)}.gap{color:var(--y)}footer{color:var(--muted);margin-top:20px}@media(max-width:650px){main{padding:22px 12px}.statrow{grid-template-columns:1fr 1fr}.panel,.stat,.summary{padding:11px}.rowline{grid-template-columns:1fr}svg text{font-size:18px}.tag{font-size:11px}}
-[hidden]{display:none!important}.tvbox{height:315px;width:100%;overflow:hidden;margin:12px 0 8px}.tvbox:empty{min-height:80px}.tradingview-widget-container__widget{height:calc(100% - 30px)}.public-view #stats,.public-view #summary,.public-view #event,.public-view #actions .file{display:none}.public-view #actions:before{content:'实际利率区间';font-size:13px;color:var(--muted);margin-right:8px}@media(max-width:650px){.tvbox{height:270px}}</style></head><body><main>
-<div class="kicker">MARKET PRICING / US EQUITIES</div><h1>美股市场强弱</h1>
-<p class="muted">先看标普趋势与参与面，再看恐慌与信用，最后看盈利和估值。</p>
-<div id="public-market" hidden>
-<p class="note">公开分享版。行情图由数据源直接提供，可能延迟；下方注明日期的读数是核对快照，并非实时。无需导入。</p>
-<div class="statrow" aria-label="最近一次核实读数">
-<div class="stat"><small><a href="https://fred.stlouisfed.org/series/SP500">标普500收盘</a></small><strong>7,066.17</strong><small>2026-12-11</small></div>
-<div class="stat"><small><a href="https://www.cboe.com/tradable-products/vix/vix-historical-data">VIX 收盘</a></small><strong>23.25</strong><small>2026-12-11</small></div>
-<div class="stat"><small><a href="https://www.aaii.com/sentiment-survey">AAII 净看多</a></small><strong>+5.7 pp</strong><small>调查周截至 2026-12-09</small></div>
-<div class="stat"><small><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">HY 信用利差</a></small><strong>376 bp</strong><small>2026-12-10 · 本页核对值</small></div>
-</div>
-<section class="panel"><h2>01 · 美股趋势</h2><p class="muted">图中是可交易的 SPY ETF，不是标普500指数本身；上方读数为标普500指数收盘。</p><div class="tradingview-widget-container tvbox"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/AMEX-SPY/" target="_blank" rel="noopener nofollow">SPY chart</a> by TradingView</div><template><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>{"symbols":[["SPY","AMEX:SPY|1D"]],"chartOnly":true,"width":"100%","height":"100%","locale":"en","colorTheme":"dark","autosize":true,"showVolume":false,"showMA":true,"maLength":200,"maLineColor":"#ffca78","maLineWidth":1,"hideDateRanges":false,"hideMarketStatus":true,"hideSymbolLogo":true,"scalePosition":"right","scaleMode":"Normal","chartType":"line","dateRanges":["1m|1D","3m|1D","6m|1D","12m|1D"]}</script></template></div></section>
-<section class="panel"><h2>02 · 市场参与面</h2><p class="muted">比较等权 RSP 与市值加权 SPY 在选定区间的涨跌幅。RSP 跌得少也会跑赢，所以要同时看两边的绝对方向，不把相对表现当成上涨家数。</p><div class="tradingview-widget-container tvbox"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/AMEX-RSP/" target="_blank" rel="noopener nofollow">RSP chart</a> by TradingView</div><template><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>{"symbols":[["RSP","AMEX:RSP|1D"]],"chartOnly":true,"width":"100%","height":"100%","locale":"en","colorTheme":"dark","autosize":true,"showVolume":false,"showMA":false,"hideDateRanges":false,"hideMarketStatus":true,"hideSymbolLogo":true,"scalePosition":"right","scaleMode":"Percentage","chartType":"line","dateRanges":["1m|1D","3m|1D","6m|1D","12m|1D"],"compareSymbol":{"symbol":"AMEX:SPY","lineColor":"#ffca78","lineWidth":2}}</script></template></div></section>
-<section class="panel"><h2>03 · 恐慌、情绪与信用</h2><p class="muted">VIX 来自标普500期权。AAII 是周度调查，HY OAS 是信用利差，见上方读数和原始来源。</p><p class="note">VIX 历史图表请打开 <a href="https://fred.stlouisfed.org/series/VIXCLS">Cboe / FRED 的 VIX 收盘序列</a>；盘中高点见 <a href="https://www.cboe.com/tradable-products/vix/vix-historical-data">Cboe 日行情</a>。</p><p class="muted">信用辅助：比较 HYG 与 LQD ETF 涨跌幅，不是 HY OAS；久期和利率也会影响它。</p><div class="tradingview-widget-container tvbox"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/AMEX-HYG/" target="_blank" rel="noopener nofollow">HYG chart</a> by TradingView</div><template><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>{"symbols":[["HYG","AMEX:HYG|1D"]],"chartOnly":true,"width":"100%","height":"100%","locale":"en","colorTheme":"dark","autosize":true,"showVolume":false,"showMA":false,"hideDateRanges":false,"hideMarketStatus":true,"hideSymbolLogo":true,"scalePosition":"right","scaleMode":"Percentage","chartType":"line","dateRanges":["1m|1D","3m|1D","6m|1D","12m|1D"],"compareSymbol":{"symbol":"AMEX:LQD","lineColor":"#ffca78","lineWidth":2}}</script></template></div></section>
-<section class="panel"><h2>04 · 盈利、估值与实际利率</h2><div class="rowline"><div><b>远期市盈率</b><br>16.6×</div><div><b>未来12个月 EPS 预期</b><br>较 2026-09-30 +5.1%</div></div><p class="muted"><a href="https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet · 2026-12-11 周报</a>。EPS 变化也包含预测窗口滚动，不等于纯调升。</p></section>
-<details class="panel"><summary>复盘 2026-11-20</summary><p>标普收盘低于 200 日线约 5.96%；VIX 盘中 40.03、收盘 35.89。AAII 最近一次公布的净看多为 −8.9 个百分点，没到 −20。不把这三个条件都标成触发。</p></details>
-</div>
-<div class="toolbar" aria-label="显示区间" id="actions">
-<button data-range="63">3个月</button><button data-range="126" aria-pressed="true">6个月</button><button data-range="252">1年</button><button data-range="9999">全部</button><button id="event">回看 11月20日</button><button id="latest">回到最新</button><label class="file">导入本地快照<input id="import" aria-label="导入本地快照" type="file" accept=".json,application/json"></label></div>
-<div class="status" id="status" role="status"></div><div class="statrow" id="stats"></div>
-<div id="summary" class="summary"></div><p class="cursorread" id="day" aria-live="polite"></p>
-<section class="panel"><div class="head"><h2>01 · 标普500走势</h2><span class="tag">日频 · 价格指数</span></div><div id="price"></div></section>
-<section class="panel"><div class="head"><h2>02 · 市场参与面</h2><span class="tag">RSP ÷ SPY · 广度代理</span></div><p class="muted">两只 ETF 的复权收盘价之比。上升表示等权相对更强，不代表上涨家数比例。</p><div id="breadth"></div></section>
-<section class="panel"><div class="head"><h2>03 · 恐慌、情绪与信用</h2><span class="tag">日频与周频分开</span></div><div id="vol"></div><div id="sent"></div><div id="credit"></div><div id="proxy"></div></section>
-<section class="panel"><div class="head"><h2>04 · 盈利、估值与实际利率</h2><span class="tag">估值周报 / 实际利率日频</span></div><div id="earn"></div><div id="yields"></div></section>
-<details class="panel"><summary>数据来源、口径与刷新</summary>
-<ul>
-<li><a href="https://finance.yahoo.com/quote/%5EGSPC/history/">标普500收盘</a>；50／200均线按有效交易日收盘计算，缺少足够历史就不显示。均线偏离 = 收盘 ÷ 均线 − 1。片头的4个标准差未复刻，因为原始计算口径不明。</li>
-<li><a href="https://www.invesco.com/us/financial-products/etfs/product-detail?productId=ETF-RSP">RSP</a>／<a href="https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy">SPY</a> 为等权对市值加权的代理；用 <a href="https://finance.yahoo.com/quote/RSP/history/">Yahoo Finance</a> 复权日收盘。HYG／LQD 是不同信用等级 ETF 的相对表现，受久期等因素影响，<strong>不是</strong> HY OAS。</li>
-<li><a href="https://www.cboe.com/tradable-products/vix/vix-historical-data">Cboe VIX</a> 收盘与盘中高点分别显示，40是视频提到的观察线，不是买入条件。</li>
-<li><a href="https://www.aaii.com/sentiment-survey">AAII</a> 净看多 = 看多占比 − 看空占比。日期采用调查周结束后的预期公布日，不代表盘中可得；历史回测须核实实际发布时间，节假日尤其如此。此版只用已核对的少量周度公开读数，不重建会员历史。</li>
-<li><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">ICE BofA HY OAS／FRED</a> 为百分点所示利差；近期点有限，缺失不填补。<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve">美国财政部10年实际收益率</a> 来自真实利率曲线。</li>
-<li><a href="https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight</a> 的远期估值与EPS修正为手工核对的周报读数。没有完整周度盈利修正历史；不插值。参考 <a href="https://www.youtube.com/watch?v=IArSNbAXrVU&t=848s">Tom Lee 视频片段</a>。</li></ul>
-</details><footer>研究用途 · 不是交易建议。沪港时间与美股交易日不同，本页统一用纽约交易日。</footer>
+:root{color-scheme:dark;--bg:#0b121d;--card:#121e2c;--text:#edf3f9;--muted:#b0bfd2;--line:#263750;--blue:#80d5f3;--gold:#ffc979}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:30px 16px 55px}header{margin-bottom:24px}h1{font-size:clamp(26px,5vw,40px);margin:0}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:12px 0 6px}p{margin:7px 0}a{color:var(--blue);text-underline-offset:3px}.muted,small{color:var(--muted)}.eyebrow{letter-spacing:.15em;color:var(--blue);font-size:12px;font-weight:700}.panel{padding:18px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;scroll-margin-top:12px}.pill,.row{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:3px 9px}.row{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:center;padding:10px 12px;margin:12px 0}.links{display:flex;flex-wrap:wrap;gap:4px 14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.split>div{border:1px solid var(--line);border-radius:9px;padding:11px}.callout{border-left:3px solid var(--blue);padding-left:11px}.tvbox{height:325px;width:100%;margin:10px 0;overflow:hidden}.tradingview-widget-container__widget{height:calc(100% - 28px)}iframe{max-width:100%}.chart-host svg{width:100%;height:auto;display:block;min-height:165px}.chart-host:focus-within{outline:1px solid var(--blue);border-radius:6px}.label{fill:var(--muted);font:14px system-ui}.grid{stroke:var(--line);stroke-width:1}.zero{stroke:#a8b9ce;stroke-dasharray:5 4}.cursor{stroke:var(--gold);stroke-width:1.4;pointer-events:none}.trace{stroke:var(--blue);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}.vix-img{margin-top:10px;max-width:100%;width:100%;height:auto;border-radius:6px;background:#fff}button,select,input{font:inherit;color:var(--text);background:#182a3e;border:1px solid #405776;border-radius:6px;padding:3px 9px}button{cursor:pointer}button:hover,button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}.unavailable{color:var(--gold);font-weight:600}summary{cursor:pointer;font-weight:600}footer{color:var(--muted);margin-top:21px}strong.value{font-size:20px;font-variant-numeric:tabular-nums}.chart-note{min-height:25px;font-variant-numeric:tabular-nums}@media(max-width:620px){.panel{padding:13px}.split{grid-template-columns:1fr}.tvbox{height:290px}.label{font-size:16px}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">US EQUITY MARKET MONITOR · GITHUB PAGES</div><h1>美股市场观察</h1><p>指数趋势、市场参与面、信用压力和盈利预期分开看。不把几条相关的指标当成多次确认。</p>
+<nav class="links" aria-label="板块"><a href="#trend">趋势</a><a href="#vol">VIX</a><a href="#breadth">参与面</a><a href="#credit">信用</a><a href="#earnings">盈利</a><a href="#history">长期背景</a></nav></header>
+<section class="panel" id="trend"><h2>01 · 趋势：涨跌是短期回调，还是长期转弱？</h2>
+<p>先看日收盘在均线上方还是下方，再看均线本身的方向。50 日看近期，200 日看长期。跌穿 50 日线、但仍在上行的 200 日线上方，与两条线都跌破不是同一件事。</p>
+<div class="row"><span>图中均线：</span><button type="button" class="ma" data-ma="50" aria-pressed="false">50 日</button><button type="button" class="ma" data-ma="200" aria-pressed="true">200 日</button><span class="muted">同一个图，可切换</span></div>
+<div id="trend-widget" class="tradingview-widget-container tvbox"></div>
+<p class="muted">嵌入图是 SPY ETF，由 TradingView 提供；不能把 ETF 读数等同于 SPX。<a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/">标普500指数原图</a> · <a href="https://www.tradingview.com/symbols/AMEX-SPY/">打开 SPY 图</a> · <a href="https://www.aqr.com/insights/research/journal-article/time-series-momentum">AQR 趋势研究</a>（不是这套 50/200 日规则）</p></section>
+<section class="panel" id="vol"><h2>02 · 波动：股市在给未来一个月多大的波动定价？</h2>
+<p>VIX 收盘线用于对比长期压力。盘中冲高但收盘回落，跟连续数天维持高位不是同一件事。40 只放在事件研究里，不当买点。</p>
+<a href="https://fred.stlouisfed.org/series/VIXCLS" aria-label="打开 FRED 交互式 VIX 完整历史"><img class="vix-img" loading="lazy" width="920" height="360" src="https://fred.stlouisfed.org/graph/fredgraph.png?id=VIXCLS&amp;cosd=1996-01-01&amp;width=920&amp;height=360" alt="FRED 托管的 VIX 收盘长期图。单击打开原图及数据。"></a>
+<p class="muted">原图由 FRED 托管，仅收盘。Source: Chicago Board Options Exchange, VIX [VIXCLS], via FRED, Federal Reserve Bank of St. Louis. © 2016 Chicago Board Options Exchange, Inc.</p>
+<p class="links"><a href="https://fred.stlouisfed.org/series/VIXCLS">VIX 收盘交互原图</a><a href="https://www.cboe.com/tradable-products/vix/vix-historical-data">Cboe 盘中高点及完整历史</a></p></section>
+<section class="panel" id="breadth"><h2>03 · 参与面：是巨头独涨，还是其他股票也跟上？</h2>
+<p><b>优先看近三个月。</b> 指数上涨同时等权跟上，比指数上涨而等权掉队更能说明涨势在扩散。两边都跌、等权只是跌得少，不等于多数股票上涨。</p>
+<h3 id="breadth-native-title">等权 RSP − 市值加权 IVV：近三个月总回报差（百分点）</h3>
+<p class="chart-note" id="breadth-value" aria-live="polite"></p><div class="chart-host" id="breadth-chart"></div>
+<p class="muted" id="breadth-method">历史线来自 <a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets">SEC EDGAR N-PORT</a> 定期报送的月度基金总回报。先各自复合三个月，再相减；零以上等权跑赢。不等于多数股票上涨，也不等于官方指数回报。<span id="breadth-cover"></span></p>
+<details id="breadth-live"><summary>看近期 RSP / SPY 行情对照</summary><div id="breadth-widget" class="tradingview-widget-container tvbox"></div></details>
+<p class="muted">行情对照里的 SPY 和申报图里的 IVV 都追踪市值加权标普，但不能混成一条线。官方同口径应比较 <b>SPXEWTR − SPXT 的 3 个月累计总回报差</b>（先各算回报，再相减）；精确历史目前仅链接原源，不在 GitHub 复制。等权指数 2003 年前是回算。</p>
+<p class="links"><a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/">S&P 官方等权指数</a><a href="https://www.goldmansachs.com/insights/the-markets/why-us-equity-returns-are-broadening-beyond-ai-stocks">高盛公开用法</a><a href="https://www.tradingview.com/symbols/AMEX-RSP/">打开 RSP 图</a></p></section>
+<section class="panel" id="credit"><h2>04 · 信用：压力有没有从股市传到企业债？</h2>
+<div class="split"><div><b>看近端 · HY OAS</b><p>高收益债对美债曲线的额外风险补偿。优先看近一个月是否持续走阔，不当作另一个 VIX。</p><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">ICE BofA HY OAS 原图</a></div><div><b>看长周期 · EBP</b><p>美联储研究人员估计、不能由预期违约解释的企业债利差部分。月度序列，和 HY OAS 不是一回事，不拼接。</p><span id="ebp-current" class="muted"></span></div></div>
+<div class="row" aria-label="历史区间"><b>两张历史图</b><button type="button" data-range="30" aria-pressed="true">30 年</button><button type="button" data-range="10" aria-pressed="false">10 年</button><button type="button" data-range="5" aria-pressed="false">5 年</button><button type="button" data-range="1" aria-pressed="false">1 年</button><button type="button" data-range="all" aria-pressed="false">全部</button><label>对照日期 <input type="date" id="date"></label></div>
+<div class="links" aria-label="研究日期"><button type="button" data-event="2000-03-24">科技股高点附近 · 2000</button><button type="button" data-event="2008-09-15">雷曼事件 · 2008</button><button type="button" data-event="2020-03-23">疫情冲击 · 2020</button></div>
+<h3>超额债券溢价（EBP，bp）</h3><p class="chart-note" id="ebp-value" aria-live="polite"></p><div class="chart-host" id="ebp-chart"></div>
+<p class="muted">数据覆盖：<span id="ebp-cover"></span>。图中的日期是观察月份，不是当时已可见的数据；历史会修订。来源：<a href="https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html">Favara、Gilchrist、Lewis、Zakrajšek，美联储 FEDS Notes</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv">官方 CSV</a>。</p>
+<p class="callout"><b>实用读法：</b> 标普跌、VIX 高，但 HY OAS 没明显走阔，压力可能暂时集中在股票；股跌且信用利差持续走阔，则更像风险在扩散。月度 EBP 用来确认背景，不做盘中判断。</p></section>
+<section class="panel" id="earnings"><h2>05 · 盈利：有更多公司被分析师上调了吗？</h2>
+<p><span class="unavailable">历史线暂未接入。</span> 未核实到可在公开 GitHub 展示、又保留当时共识和当时成分股的历史。这里不把 Shiller 已实现盈利、财报超预期比例或单一指数 EPS 变化冒充盈利修正广度。</p>
+<p>拟用口径：一个月内，同一预测财年的 EPS 共识上调公司数减下调公司数，再除以期初期末均有可比预测的覆盖公司数。未变计入分母。固定预测财年，避免换年造成假上修。</p>
+<p class="links"><a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/mid-cycle-market-transition-mike-wilson">Morgan Stanley · Mike Wilson 公开用法</a><a href="https://insight.factset.com/tag/earnings">FactSet 盈利周报（只作背景）</a></p></section>
+<section class="panel" id="history"><h2>06 · 长期背景：估值与实际利率</h2>
+<p><a href="https://shillerdata.com/">Shiller CAPE 原表</a>适合看历史估值，不作短期买卖信号。下图是 10 年期美债实际利率，用来辅助判断估值承受的折现压力，不替代盈利预期。</p>
+<h3>10 年期美债实际利率（%）</h3><p class="chart-note" id="real-value" aria-live="polite"></p><div class="chart-host" id="real-chart"></div>
+<p class="muted">数据覆盖：<span id="real-cover"></span>。来源：<a href="https://home.treasury.gov/interest-rates-data-csv-archive/">美国财政部每日实际收益率</a>。共用信用板块日期线；图表左右键可切换观察。</p></section>
+<section class="panel" id="events"><h2>07 · 历史事件：压力缓和了，还是只有反弹？</h2><p>复盘时先对照 VIX 盘中和收盘、标普是否还在创新低，再看信用是否收窄。AAII 周度看多减看空低于 −20 个百分点可作为极端情绪筛选，不把调查、波动和市场底部当成同一件事。</p><p class="links"><a href="https://www.aaii.com/sentiment-survey">AAII 官方调查</a><a href="https://www.cboe.com/tradable-products/vix/vix-historical-data">Cboe VIX OHLC</a><a href="#credit">对照历史信用</a></p></section>
+<footer><span id="cut"></span> · 工作日由 GitHub Actions 更新 Fed/Treasury；SEC 申报快照单独更新。外部图有独立更新频率。<a href="https://github.com/fengryang-commits/US-Equity-Market-Monitor">源码与口径</a></footer>
 </main>
-<script type="application/json" id="embedded">__DATA_PLACEHOLDER__</script>
+<script type="application/json" id="market-data">__DATA_PLACEHOLDER__</script>
 <script>
 'use strict';
-const initial=JSON.parse(document.querySelector('#embedded').textContent);
-let s=initial.series, pack=initial, range=126, idx=-1, models=[], manualError='';
-const $=id=>document.getElementById(id), color=['#6be1cb','#8baeff','#ffca78','#ff9699'], eventDate='2026-11-20';
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const round=(v,n=2)=>v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
-const sign=v=>v==null?'—':(v>=0?'+':'')+round(v);
-let dates=[], full=[], datemap={}, freshness={};
-function ma(a,n){let sum=0;return a.flatMap(([d,v],i)=>{sum+=v;if(i>=n)sum-=a[i-n][1];return i>=n-1?[[d,sum/n]]:[]})}
-function series(k){return s[k]||[]}
-function between(a,from,to){return a.filter(([d])=>d>=from&&d<=to)}
-function last(a){return a.at(-1)}
-function asof(a,d,max=3){const t=a.findLast(q=>q[0]<=d);return t&&(Date.parse(d)-Date.parse(t[0]))/864e5<=max?t:null}
-function pct(a,b){return a!=null&&b>0?100*(a/b-1):null}
-function info(k,n,u='',digits=2){return {k,n,u,digits,a:series(k)}}
-function svgBlock(id,title,items,opts={}){
- const slot=$(id), from=dates[0], to=last(dates), points=items.flatMap(item=>between(item.a,from,to).map(q=>q[1]));
- const legend='<div class="legend read" id="legend-'+id+'"></div>';
- if(!points.length){slot.innerHTML='<div class="note">'+esc(title)+' · 此区间无数据。'+(pack.mode==='public'?'可导入个人快照。':'')+'</div>';return}
- const W=900,H=opts.price?258:142,L=71,R=24,T=17,B=24, floor=opts.rule==null?Math.min(...points):Math.min(opts.rule,...points), ceil=opts.rule==null?Math.max(...points):Math.max(opts.rule,...points), pad=Math.max(.001,(ceil-floor)*.12,ceil===floor?Math.abs(ceil)*.02:0);
- const low=floor-pad,high=ceil+pad;
- const X=d=>L+(datemap[d]??0)/Math.max(1,dates.length-1)*(W-L-R), Y=v=>T+(high-v)/(high-low)*(H-T-B);
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get('market-data').textContent);
+const kv=[['ebp','bp'],['real','%'],...(data.breadth.length?[['breadth','个百分点']]:[])];
+const toUTC=x=>Date.parse(x+'T00:00:00Z');
+const ds=x=>new Date(x).toISOString().slice(0,10);
+const fmt=(x,n=2)=>Number(x).toFixed(n);
+const span=(key,d)=>key!=='real'?d.slice(0,7):d;
+const monthEnd=d=>ds(Date.UTC(+d.slice(0,4),+d.slice(5,7),0));
+const ebpLast=data.ebp.at(-1), realLast=data.real.at(-1);
+const latest=[monthEnd(ebpLast[0]),realLast?.[0]].filter(Boolean).sort().at(-1);
+const historyStart=data.ebp[0][0];
+let focus=latest, range='30', controls=[];
+function bounds(){
+ const end=new Date(toUTC(latest));
+ const start=range==='all'?historyStart:ds(Date.UTC(end.getUTCFullYear()-Number(range),end.getUTCMonth(),end.getUTCDate()));
+ return [Math.max(toUTC(historyStart),toUTC(start)),toUTC(latest)];
+}
+function lastKnown(rows,date){
+ let a=0,b=rows.length;
+ while(a<b){const i=(a+b)>>1;if(rows[i][0]<=date)a=i+1;else b=i}
+ return rows[a-1];
+}
+function selectDate(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(toUTC(date))) return;
+ const [min,max]=bounds();focus=ds(Math.max(min,Math.min(max,toUTC(date))));
+ get('date').value=focus;
+ for(const [key,unit] of kv){
+  const point=lastKnown(data[key],focus),label=get(key+'-value');
+  label.textContent=point?('对照 '+focus+' ｜ '+span(key,point[0])+'：'+fmt(point[1])+' '+unit+(key==='breadth'?' ｜ RSP '+fmt(point[3])+'% · IVV '+fmt(point[4])+'% ｜ 最晚申报 '+point[2]:'')):'此日期尚无可比数据。';
+ }
+ controls.forEach(({x,line})=>{const a=Math.max(63,Math.min(891,x(focus)));line.setAttribute('x1',a);line.setAttribute('x2',a);});
+}
+function chart(key,unit,min,max){
+ const box=get(key+'-chart');
+ if(key==='breadth')min=Math.max(min,toUTC(data.breadth[0][0]));
+ const rows=data[key].filter(v=>toUTC(v[0])>=min&&toUTC(v[0])<=max);
+ if(!rows.length){box.textContent='所选区间没有该系列观测。';return;}
+ const w=908,h=298,L=63,R=17,T=15,B=36;
+ const x=date=>L+(toUTC(date)-min)/(max-min)*(w-L-R);
+ const values=rows.map(d=>d[1]),lo=Math.min(0,...values),hi=Math.max(0,...values),pad=Math.max((hi-lo)*.09,.05);
+ const y=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(h-T-B);
+ const bottom=h-B;
  let markup='';
- for(let n=0;n<=3;n++){const v=low+(high-low)*n/3,y=Y(v);markup+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+round(v,opts.tick??2)+'</text>'}
- if(opts.rule!=null){const y=Y(opts.rule);markup+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#aa8752" stroke-dasharray="5 4"/>'}
- for(const f of [0,.33,.67,1]){const d=dates[Math.round((dates.length-1)*f)];markup+='<text y="'+(H-5)+'" x="'+X(d)+'" text-anchor="'+(f===0?'start':f===1?'end':'middle')+'">'+d.slice(2)+'</text>'}
- if(datemap[eventDate]!=null){const x=X(eventDate);markup+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#a3754b" stroke-dasharray="3 5"/>'}
- items.forEach((item,i)=>{
-   const q=between(item.a,from,to).filter(([d])=>datemap[d]!=null);
-   if(q.length>1&&!opts.dots)markup+='<polyline fill="none" stroke="'+color[i]+'" stroke-width="'+(i===0?2.3:1.65)+'" stroke-linejoin="round" points="'+q.map(([d,v])=>X(d)+','+Y(v)).join(' ')+'"/>';
-   if(opts.dots||q.length===1)markup+=q.map(([d,v])=>'<circle fill="'+color[i]+'" cx="'+X(d)+'" cy="'+Y(v)+'" r="4"/>').join('');
+ for(let i=0;i<5;i++){
+  const v=lo+(hi-lo)*i/4,Y=y(v);
+  markup+='<line class="grid" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y+'" y2="'+Y+'"/><text class="label" x="'+(L-6)+'" y="'+(Y+4)+'" text-anchor="end">'+fmt(v,key==='ebp'?0:1)+'</text>';
+ }
+ markup+='<line class="zero" x1="'+L+'" x2="'+(w-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+ for(let i=0;i<=5;i++){
+  const d=ds(min+(max-min)*i/5);
+  markup+='<text class="label" x="'+x(d)+'" y="'+(h-9)+'" text-anchor="'+(i===5?'end':i===0?'start':'middle')+'">'+d.slice(0,range==='1'?7:4)+'</text>';
+ }
+ const line=rows.map(([d,v],i)=>(i?'L':'M')+x(d).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ markup+='<path class="trace" d="'+line+'"/><line class="cursor" y1="'+T+'" y2="'+bottom+'"/>';
+ box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" tabindex="0" role="img" aria-label="'+({ebp:'超额债券溢价',real:'实际利率',breadth:'等权和市值加权的总回报差'}[key])+' '+unit+'，左右键选择历史日期">'+markup+'</svg>';
+ const svg=box.querySelector('svg');
+ controls.push({x,line:svg.querySelector('.cursor')});
+ function pointer(e){const rect=svg.getBoundingClientRect();const pos=Math.max(0,Math.min(1,((e.clientX-rect.left)*w/rect.width-L)/(w-R-L)));selectDate(ds(min+pos*(max-min)));}
+ svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pointer(e);});
+ svg.addEventListener('click',pointer);
+ svg.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();const current=lastKnown(rows,focus);let i=rows.indexOf(current)+(e.key==='ArrowLeft'?-1:1);
+  if(i>=0&&i<rows.length)selectDate(rows[i][0]);
  });
- slot.innerHTML='<div class="head"><b>'+esc(title)+'</b></div>'+legend+'<svg tabindex="0" role="img" aria-label="'+esc(title)+'；方向键切换交易日" viewBox="0 0 '+W+' '+H+'">'+markup+'<line class="stem" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'"/></svg>';
- const svg=slot.querySelector('svg');
- function pointer(ev){let b=svg.getBoundingClientRect();if(!b.width)return;let x=(ev.clientX-b.left)/b.width*W;select(Math.max(0,Math.min(dates.length-1,Math.round((x-L)/(W-L-R)*(dates.length-1)))))}
- svg.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse')pointer(ev)});svg.addEventListener('pointerdown',pointer);svg.addEventListener('keydown',ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();select(Math.max(0,Math.min(idx+(ev.key==='ArrowRight'?1:-1),dates.length-1)))}})
- models.push({id,items,X,svg});
 }
-function select(i){
- if(!dates.length)return;
- idx=i;const d=dates[i],m50=asof(series('ma50'),d,0),m200=asof(series('ma200'),d,0),v=asof(series('spx'),d,0);
- $('day').textContent='对照日期 '+d+(v?' ｜ 距50日线 '+sign(pct(v[1],m50?.[1]))+'% ｜ 距200日线 '+sign(pct(v[1],m200?.[1]))+'%':'')+' ｜ 鼠标滑过 / 手机点图';
- for(const x of models){const stem=x.svg.querySelector('.stem');stem.setAttribute('x1',x.X(d));stem.setAttribute('x2',x.X(d));$('legend-'+x.id).innerHTML=x.items.map((it,j)=>{const t=asof(it.a,d,({aaii:8,pe:90,hy:4,real:4})[it.k]??0);return '<span class="swatch" style="background:'+color[j]+'"></span>'+esc(it.n)+' '+(t?round(t[1],it.digits)+esc(it.u)+(t[0]!==d?' <small>('+t[0]+')</small>':''):'—')}).join('　')}
+function paint(){
+ controls=[];const [min,max]=bounds();
+ get('date').min=ds(min);get('date').max=ds(max);
+ document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===range)));
+ for(const [key,unit] of kv)chart(key,unit,min,max);
+ selectDate(focus);
 }
-function stat(n,k,u='',dig=2){const v=last(series(k)); return '<div class="stat"><small>'+n+'</small><strong>'+round(v?.[1],dig)+(v?u:'')+'</strong><small>'+(v?v[0]:'未接入')+'</small></div>'}
-function setDataset(incoming){
- if(!incoming||typeof incoming.series!=='object')throw Error('格式不正确');
- const safe={};
- for(const k of ['spx','vix','vixhi','breadth','hy','credit_proxy','aaii','pe','real']){
- const arr=incoming.series[k]; if(arr===undefined)continue;
- if(!Array.isArray(arr)||arr.length>18000||arr.some(q=>!Array.isArray(q)||!/^\d{4}-\d{2}-\d{2}$/.test(q[0])||!Number.isFinite(q[1])||q[0]>new Date().toISOString().slice(0,10)))throw Error('日期或数值无效');
- safe[k]=[...new Map(arr).entries()].sort((a,b)=>a[0].localeCompare(b[0]));
- }
- if(!Object.values(safe).some(a=>a.length))throw Error('找不到数据');
- pack={...incoming,series:safe};s=safe;
+function widget(key,{ticker,label,ma,compare}){
+ const box=get(key),mount=document.createElement('div'),credit=document.createElement('div');
+ mount.className='tradingview-widget-container__widget';
+ credit.className='tradingview-widget-copyright';
+ const a=document.createElement('a');a.href='https://www.tradingview.com/symbols/'+ticker.replace(':','-')+'/';a.textContent=label+' chart';a.rel='noopener nofollow';credit.append(a,' by TradingView');
+ const script=document.createElement('script');
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';script.async=true;
+ script.textContent=JSON.stringify({symbols:[[label,ticker+'|1D']],width:'100%',height:'100%',autosize:true,chartOnly:true,locale:'en',colorTheme:'dark',showVolume:false,showMA:!!ma,maLength:ma||200,maLineColor:'#ffc979',maLineWidth:2,hideDateRanges:false,hideMarketStatus:true,hideSymbolLogo:true,scalePosition:'right',scaleMode:compare?'Percentage':'Normal',chartType:'line',dateRanges:['3m|1D','6m|1D','12m|1D','60m|1D','all|1D'],...(compare?{compareSymbol:{symbol:compare,lineColor:'#ffc979',lineWidth:2}}:{})});
+ box.replaceChildren(mount,credit,script);
 }
-function render(goEvent=false){
- s.ma50=ma(series('spx'),50);s.ma200=ma(series('spx'),200);
- const clock=[...new Set(Object.values(s).flat().map(q=>q[0]))].sort();
- const p=series('spx'), daySet=new Set(p.map(q=>q[0]));
- for(const d of clock)if(!p.length||d<p[0][0]||d>last(p)[0]||[...['aaii','pe']].some(k=>series(k).some(q=>q[0]===d)))daySet.add(d);
- full=[...daySet].sort();dates=full.slice(-range);
- if(goEvent&&full.includes(eventDate)&&!dates.includes(eventDate)){range=9999;dates=full.slice()}
- datemap=Object.fromEntries(dates.map((d,i)=>[d,i]));models=[];
- document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.range)===range)));
- $('stats').innerHTML=stat('S&P 500','spx','','2')+stat('VIX 收盘','vix')+stat('AAII 净看多','aaii',' pp',1)+stat('高收益利差','hy',' pp');
- const today=last(p)?.[0], v=last(p)?.[1], m=asof(series('ma200'),today||'',0), gap=pct(v,m?.[1]);const changed=Object.keys(pack.errors||{});
- $('status').textContent=manualError||('快照生成 '+String(pack.cut||'').slice(0,10)+' UTC · '+(pack.mode==='public'?'公开版 · 受限序列本地导入':'个人研究 · 非实时')+(changed.length?' · 更新未取到：'+changed.join('、'):''));
- $('summary').innerHTML='<b>研究结论怎么写</b><p>'+(gap==null?'标普长均线数据不足，不能判定趋势。':'标普最近收盘距200日线 <span class="chip">'+sign(gap)+'%</span>。')+' 看指数反弹是否伴随等权相对走强、利差收窄：如果至少一个维度没有确认，结论先保留。超卖与见底不是一回事。</p>';
- svgBlock('price','标普500与均线',[info('spx','标普500'),info('ma50','50日均线'),info('ma200','200日均线')],{price:true,tick:0});
- svgBlock('breadth','等权相对强弱代理',[info('breadth','RSP / SPY','',4)],{tick:4});
- svgBlock('vol','VIX：盘中与收盘不混用',[info('vix','收盘'),info('vixhi','盘中高')],{rule:40,tick:0});
- svgBlock('sent','AAII 净看多（周度）',[info('aaii','净看多',' pp',1)],{rule:-20,dots:true,tick:0});
- svgBlock('credit','HY OAS：信用利差',[info('hy','HY OAS',' pp')]);
- svgBlock('proxy','信用辅助代理：HYG / LQD',[info('credit_proxy','HYG / LQD','',4)],{tick:4});
- const ep=pack.eps;
- $('earn').innerHTML='<div class="rowline"><div><b>远期市盈率</b><br>'+round(last(series('pe'))?.[1],1)+(last(series('pe'))?'× · '+last(series('pe'))[0]:' · 未接入')+'</div><div><b>未来12个月 EPS 预期</b><br>'+(ep&&Number.isFinite(ep.value)?sign(ep.value)+'% · '+esc(ep.base)+' 至 '+esc(ep.date):'— · 没有核实的估算')+'</div></div><div id="pe"></div>';
- svgBlock('pe','FactSet 远期估值（已核对节点）',[info('pe','远期P/E','×',1)],{dots:true,tick:1});
- svgBlock('yields','10年期美债实际利率',[info('real','10年实际利率','%')]);
- if(dates.length)select(goEvent&&datemap[eventDate]!=null?datemap[eventDate]:dates.length-1);else $('day').textContent='暂无可用日期';
+document.querySelectorAll('.ma').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.ma').forEach(c=>c.setAttribute('aria-pressed',String(b===c)));
+ widget('trend-widget',{ticker:'AMEX:SPY',label:'SPY',ma:Number(b.dataset.ma)});
+}));
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.range;focus=latest;paint();}));
+document.querySelectorAll('[data-event]').forEach(b=>b.addEventListener('click',()=>{focus=b.dataset.event;if(toUTC(focus)<bounds()[0])range='all';paint();}));
+get('date').addEventListener('change',e=>selectDate(e.target.value));
+const prior=data.ebp.at(-4);
+get('ebp-current').textContent=span('ebp',ebpLast[0])+'：'+fmt(ebpLast[1],1)+' bp ｜ 近三个月变动 '+(ebpLast[1]>=prior[1]?'+':'')+fmt(ebpLast[1]-prior[1],1)+' bp';
+for(const [key] of kv){const rows=data[key];get(key+'-cover').textContent=rows.length?span(key,rows[0][0])+' 至 '+span(key,rows.at(-1)[0]):'本次下载未成功';}
+get('cut').textContent='官方数据构建时间：'+data.generated.slice(0,16).replace('T',' ')+' UTC';
+if(!data.breadth.length){
+ for(const id of ['breadth-native-title','breadth-value','breadth-chart','breadth-method']) get(id).hidden=true;
+ get('breadth-live').open=true;
 }
-document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=Number(b.dataset.range);render()});
-$('event').onclick=()=>{if(full.includes(eventDate)){manualError='';render(true)}else $('status').textContent='快照缺少 2026-11-20；请导入含该日期的资料。'};
-$('latest').onclick=()=>{if(dates.length)select(dates.length-1)};
-$('import').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('文件太大');setDataset(JSON.parse(await f.text()));manualError='已在本浏览器中加载快照，不会上传。';render()}catch(e){$('status').textContent='导入失败：'+e.message}finally{ev.target.value=''}};
-render();
-if(initial.mode==='public'){
- document.body.classList.add('public-view');
- document.getElementById('public-market').hidden=false;
- for(const id of ['price','breadth','vol','earn']) document.getElementById(id).closest('section').hidden=true;
- const rates=document.getElementById('yields');
- const ratePanel=document.createElement('section');ratePanel.className='panel';rates.closest('section').after(ratePanel);ratePanel.appendChild(rates);
- for(const el of document.querySelectorAll('#public-market .tvbox template')){
-   const src=el.content.querySelector('script');const node=document.createElement('script');
-   node.async=true;node.src=src.src;node.textContent=src.textContent;el.parentNode.appendChild(node);
- }
-}
-</script></body></html>
+paint();
+widget('trend-widget',{ticker:'AMEX:SPY',label:'SPY',ma:200});
+widget('breadth-widget',{ticker:'AMEX:RSP',label:'RSP',compare:'AMEX:SPY'});
+</script>
+</body></html>

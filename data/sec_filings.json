@@ -1,0 +1,988 @@
+[
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-19-177847",
+    "report_date": "2019-09-30",
+    "filed": "2019-11-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.44,
+      -1.59,
+      1.87
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272419177847/primary_doc.xml",
+    "bulk": "2019q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-19-205660",
+    "report_date": "2019-10-31",
+    "filed": "2019-12-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -3.156924,
+      3.0797,
+      1.269896
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272419205660/primary_doc.xml",
+    "bulk": "2019q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-20-038725",
+    "report_date": "2019-12-31",
+    "filed": "2020-02-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.16,
+      3.62,
+      3.02
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272420038725/primary_doc.xml",
+    "bulk": "2020q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-20-067231",
+    "report_date": "2020-01-31",
+    "filed": "2020-03-31",
+    "form": "NPORT-P",
+    "returns_pct": [
+      3.35512,
+      2.76824,
+      -1.84096
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272420067231/primary_doc.xml",
+    "bulk": "2020q1"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-20-112027",
+    "report_date": "2020-03-31",
+    "filed": "2020-06-01",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.04,
+      -8.23,
+      -12.35
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272420112027/primary_doc.xml",
+    "bulk": "2020q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-20-131820",
+    "report_date": "2020-04-30",
+    "filed": "2020-06-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -8.957836,
+      -17.856568,
+      14.403832
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272420131820/primary_doc.xml",
+    "bulk": "2020q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-20-176909",
+    "report_date": "2020-06-30",
+    "filed": "2020-08-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      12.82,
+      4.76,
+      1.99
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272420176909/primary_doc.xml",
+    "bulk": "2020q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-20-198652",
+    "report_date": "2020-07-31",
+    "filed": "2020-09-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      4.7176,
+      1.554848,
+      4.83832
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272420198652/primary_doc.xml",
+    "bulk": "2020q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-20-247818",
+    "report_date": "2020-09-30",
+    "filed": "2020-11-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      5.64,
+      7.19,
+      -3.8
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272420247818/primary_doc.xml",
+    "bulk": "2020q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-20-275720",
+    "report_date": "2020-10-31",
+    "filed": "2020-12-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      4.4532,
+      -2.560464,
+      -0.636244
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272420275720/primary_doc.xml",
+    "bulk": "2020q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-21-040719",
+    "report_date": "2020-12-31",
+    "filed": "2021-02-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -2.66,
+      10.95,
+      3.84
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272421040719/primary_doc.xml",
+    "bulk": "2021q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-21-068888",
+    "report_date": "2021-01-31",
+    "filed": "2021-03-31",
+    "form": "NPORT-P",
+    "returns_pct": [
+      14.271728,
+      4.215512,
+      -0.843256
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272421068888/primary_doc.xml",
+    "bulk": "2021q1"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-21-116363",
+    "report_date": "2021-03-31",
+    "filed": "2021-05-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -1.01,
+      2.75,
+      4.37
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272421116363/primary_doc.xml",
+    "bulk": "2021q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-21-142080",
+    "report_date": "2021-04-30",
+    "filed": "2021-06-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      6.07168,
+      5.962688,
+      4.733624
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272421142080/primary_doc.xml",
+    "bulk": "2021q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-21-186201",
+    "report_date": "2021-06-30",
+    "filed": "2021-08-26",
+    "form": "NPORT-P",
+    "returns_pct": [
+      5.33,
+      0.69,
+      2.33
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272421186201/primary_doc.xml",
+    "bulk": "2021q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-21-210754",
+    "report_date": "2021-07-31",
+    "filed": "2021-09-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.901548,
+      0.171588,
+      1.264008
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272421210754/primary_doc.xml",
+    "bulk": "2021q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-21-255857",
+    "report_date": "2021-09-30",
+    "filed": "2021-11-24",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.37,
+      3.04,
+      -4.65
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272421255857/primary_doc.xml",
+    "bulk": "2021q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-21-286551",
+    "report_date": "2021-10-31",
+    "filed": "2021-12-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.34524,
+      -3.82198,
+      5.320576
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272421286551/primary_doc.xml",
+    "bulk": "2021q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-22-046281",
+    "report_date": "2021-12-31",
+    "filed": "2022-02-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      7,
+      -0.69,
+      4.48
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272422046281/primary_doc.xml",
+    "bulk": "2022q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-22-079374",
+    "report_date": "2022-01-31",
+    "filed": "2022-03-31",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -2.53518,
+      6.171576,
+      -4.36864
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272422079374/primary_doc.xml",
+    "bulk": "2022q1"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-22-122805",
+    "report_date": "2022-03-31",
+    "filed": "2022-05-26",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -5.18,
+      -3,
+      3.71
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272422122805/primary_doc.xml",
+    "bulk": "2022q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-22-148539",
+    "report_date": "2022-04-30",
+    "filed": "2022-06-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.87768,
+      2.559572,
+      -6.438688
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272422148539/primary_doc.xml",
+    "bulk": "2022q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-22-193652",
+    "report_date": "2022-06-30",
+    "filed": "2022-08-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -8.72,
+      0.18,
+      -8.26
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272422193652/primary_doc.xml",
+    "bulk": "2022q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-22-216998",
+    "report_date": "2022-07-31",
+    "filed": "2022-09-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      0.98132,
+      -9.38816,
+      8.679968
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272422216998/primary_doc.xml",
+    "bulk": "2022q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-22-268673",
+    "report_date": "2022-09-30",
+    "filed": "2022-11-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      9.22,
+      -4.081018,
+      -9.213297
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272422268673/primary_doc.xml",
+    "bulk": "2022q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-22-295647",
+    "report_date": "2022-10-31",
+    "filed": "2022-12-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -3.529224,
+      -9.22204,
+      9.757848
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272422295647/primary_doc.xml",
+    "bulk": "2022q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-23-039243",
+    "report_date": "2022-12-31",
+    "filed": "2023-02-24",
+    "form": "NPORT-P",
+    "returns_pct": [
+      8.092987,
+      5.585076,
+      -5.762393
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272423039243/primary_doc.xml",
+    "bulk": "2023q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-23-076136",
+    "report_date": "2023-01-31",
+    "filed": "2023-04-03",
+    "form": "NPORT-P",
+    "returns_pct": [
+      6.657632,
+      -4.720768,
+      7.4036
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272423076136/primary_doc.xml",
+    "bulk": "2023q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-23-123220",
+    "report_date": "2023-03-31",
+    "filed": "2023-05-26",
+    "form": "NPORT-P",
+    "returns_pct": [
+      6.281209,
+      -2.440751,
+      3.669972
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272423123220/primary_doc.xml",
+    "bulk": "2023q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-23-148503",
+    "report_date": "2023-04-30",
+    "filed": "2023-06-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -3.315136,
+      -0.892672,
+      0.300032
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272423148503/primary_doc.xml",
+    "bulk": "2023q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-23-191503",
+    "report_date": "2023-06-30",
+    "filed": "2023-08-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.560376,
+      0.430574,
+      6.603895
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272423191503/primary_doc.xml",
+    "bulk": "2023q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-23-220664",
+    "report_date": "2023-07-31",
+    "filed": "2023-09-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -3.794572,
+      7.702532,
+      3.41976
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272423220664/primary_doc.xml",
+    "bulk": "2023q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-23-264277",
+    "report_date": "2023-09-30",
+    "filed": "2023-11-22",
+    "form": "NPORT-P",
+    "returns_pct": [
+      3.211989,
+      -1.584446,
+      -4.768645
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272423264277/primary_doc.xml",
+    "bulk": "2023q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-23-298712",
+    "report_date": "2023-10-31",
+    "filed": "2023-12-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -3.15168,
+      -5.0878,
+      -4.07578
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272423298712/primary_doc.xml",
+    "bulk": "2023q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-24-043113",
+    "report_date": "2023-12-31",
+    "filed": "2024-02-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -2.104146,
+      9.130598,
+      4.540702
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424043113/primary_doc.xml",
+    "bulk": "2024q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-24-075683",
+    "report_date": "2024-01-31",
+    "filed": "2024-04-01",
+    "form": "NPORT-P",
+    "returns_pct": [
+      9.11936,
+      6.841844,
+      -0.8107
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272424075683/primary_doc.xml",
+    "bulk": "2024q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-24-123331",
+    "report_date": "2024-03-31",
+    "filed": "2024-05-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.677935,
+      5.334902,
+      3.216482
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424123331/primary_doc.xml",
+    "bulk": "2024q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-24-151968",
+    "report_date": "2024-04-30",
+    "filed": "2024-07-01",
+    "form": "NPORT-P",
+    "returns_pct": [
+      4.151248,
+      4.38736,
+      -4.8979
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272424151968/primary_doc.xml",
+    "bulk": "2024q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-24-194289",
+    "report_date": "2024-06-30",
+    "filed": "2024-08-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -4.085009,
+      4.957575,
+      3.588715
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424194289/primary_doc.xml",
+    "bulk": "2024q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-24-223530",
+    "report_date": "2024-07-31",
+    "filed": "2024-09-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.806484,
+      -0.45238,
+      4.47008
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272424223530/primary_doc.xml",
+    "bulk": "2024q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-24-269943",
+    "report_date": "2024-09-30",
+    "filed": "2024-11-26",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.215911,
+      2.420801,
+      2.133409
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424269943/primary_doc.xml",
+    "bulk": "2024q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-24-298188",
+    "report_date": "2024-10-31",
+    "filed": "2024-12-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.48538,
+      2.370464,
+      -1.63576
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272424298188/primary_doc.xml",
+    "bulk": "2024q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-25-043800",
+    "report_date": "2024-12-31",
+    "filed": "2025-02-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.909656,
+      5.866213,
+      -2.385907
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425043800/primary_doc.xml",
+    "bulk": "2025q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-25-077449",
+    "report_date": "2025-01-31",
+    "filed": "2025-04-01",
+    "form": "NPORT-P",
+    "returns_pct": [
+      6.384032,
+      -6.249016,
+      3.474624
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272425077449/primary_doc.xml",
+    "bulk": "2025q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-25-119791",
+    "report_date": "2025-03-31",
+    "filed": "2025-05-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.779804,
+      -1.310529,
+      -5.631999
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425119791/primary_doc.xml",
+    "bulk": "2025q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001752724-25-163263",
+    "report_date": "2025-04-30",
+    "filed": "2025-06-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.634776,
+      -3.35998,
+      -2.264304
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000175272425163263/primary_doc.xml",
+    "bulk": "2025q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0001752724-25-210389",
+    "report_date": "2025-06-30",
+    "filed": "2025-08-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.680232,
+      6.292339,
+      5.084063
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425210389/primary_doc.xml",
+    "bulk": "2025q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001209466-25-000314",
+    "report_date": "2025-07-31",
+    "filed": "2025-09-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      4.293924,
+      3.419216,
+      0.958
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000120946625000314/primary_doc.xml",
+    "bulk": "2025q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-25-007634",
+    "report_date": "2025-09-30",
+    "filed": "2025-11-26",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.239205,
+      2.025583,
+      3.65041
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007634/primary_doc.xml",
+    "bulk": "2025q4"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001209466-25-000763",
+    "report_date": "2025-10-31",
+    "filed": "2025-12-30",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.711144,
+      1.0988,
+      -0.928576
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000120946625000763/primary_doc.xml",
+    "bulk": "2025q4"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-26-004238",
+    "report_date": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.340071,
+      0.239073,
+      0.05832
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126004238/primary_doc.xml",
+    "bulk": "2026q1"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001209466-26-000514",
+    "report_date": "2026-01-31",
+    "filed": "2026-04-01",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.86204,
+      0.443576,
+      3.356
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000120946626000514/primary_doc.xml",
+    "bulk": "2026q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-26-012459",
+    "report_date": "2026-03-31",
+    "filed": "2026-05-28",
+    "form": "NPORT-P",
+    "returns_pct": [
+      1.443967,
+      -0.763376,
+      -4.977263
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126012459/primary_doc.xml",
+    "bulk": "2026q2"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001209466-26-000952",
+    "report_date": "2026-04-30",
+    "filed": "2026-06-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      3.566,
+      -5.969,
+      5.970384
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000120946626000952/primary_doc.xml",
+    "bulk": "2026q2"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-26-015790",
+    "report_date": "2025-09-30",
+    "filed": "2026-07-13",
+    "form": "NPORT-P/A",
+    "returns_pct": [
+      2.239205,
+      2.025583,
+      3.65041
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015790/primary_doc.xml",
+    "bulk": "2026q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-26-019760",
+    "report_date": "2026-06-30",
+    "filed": "2026-08-25",
+    "form": "NPORT-P",
+    "returns_pct": [
+      10.491626,
+      5.263223,
+      -0.956209
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126019760/primary_doc.xml",
+    "bulk": "2026q3"
+  },
+  {
+    "ticker": "RSP",
+    "cik": 1209466,
+    "series_id": "S000060812",
+    "class_id": "C000197628",
+    "accession": "0001209466-26-001445",
+    "report_date": "2026-07-31",
+    "filed": "2026-09-29",
+    "form": "NPORT-P",
+    "returns_pct": [
+      2.69516,
+      2.413796,
+      1.0171
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1209466/000120946626001445/primary_doc.xml",
+    "bulk": "2026q3"
+  },
+  {
+    "ticker": "IVV",
+    "cik": 1100663,
+    "series_id": "S000004310",
+    "class_id": "C000012040",
+    "accession": "0002071691-26-029094",
+    "report_date": "2026-09-30",
+    "filed": "2026-11-27",
+    "form": "NPORT-P",
+    "returns_pct": [
+      -0.069203,
+      2.718755,
+      -0.346677
+    ],
+    "xml_url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126029094/primary_doc.xml",
+    "bulk": null
+  }
+]
