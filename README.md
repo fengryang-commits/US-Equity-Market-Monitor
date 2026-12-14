@@ -1,32 +1,26 @@
-# 美股市场观察 | US Equity Market Monitor
+# 美股历史研究 | US Equity History Lab
 
-[打开 dashboard（GitHub Pages）](https://fengryang-commits.github.io/US-Equity-Market-Monitor/)
+[打开 GitHub Pages 看板](https://fengryang-commits.github.io/US-Equity-Market-Monitor/)
 
-## 看什么
+GitHub 版沿用原历史研究看板：日期联动、对数价格轴、均线与回撤、VIX、参与面、信用、估值及情绪。所有图在页面内直接绘制，不使用 TradingView 或其他网页行情嵌入。公开版不用受限的 SPX 日序列、Cboe OHLC 或 Moody’s / ICE 数据做再分发；这些来源保留链接，不与替代系列拼接。
 
-- **趋势**：SPY 嵌入图的 50 / 200 日均线可以切换。SPY 是 ETF，不是 SPX。官方 SPX 指数另有原图入口。
-- **波动**：FRED 托管的 VIX 收盘图，从 1996 年对照；Cboe 提供盘中高点。图和数据归原提供方，不从网页抓行情。
-- **参与面**：历史图从 SEC N-PORT 申报提取 RSP、IVV 月度基金总回报。各自复合三个月再相减。申报有滞后；这段申报历史不等于 30 年。可展开 RSP / SPY 近期行情对照。不是上涨家数，也不是官方标普指数总回报差。官方标普等权和市值加权数据使用原源链接；2003 年前等权指数为回算。
-- **信用**：ICE 高收益债 OAS 仅外链；本地长历史是 Fed 研究人员的 EBP。自 1973 年的月度数据，每次刷新整段历史以接受修订。观察月不是发布日期，两种系列不能拼接。
-- **盈利**：有同期历史共识和历史成分股、且有公开展示权限才可发布净上修广度。不以已实现 EPS、当期财报超预期或滚动指数共识变化代替。
-- **背景**：美国财政部 10 年实际利率从 2003 年起，与 EBP 对照日期；Shiller CAPE 与 AAII 原表另有链接。
+- **趋势**：美国联邦 TSP C Fund 日净值（始于 2003-06），跟踪标普500，基金收益与 SPX 价格回报并不相同。均线只用该基金自身估值交易日。优先读取官方 CSV，必要时使用只含官方历史的镜像 CSV，并标注来源。长历史按钮切换到单独的 Shiller 月均价格研究序列，不插值、不接入基金日线。
+- **VIX**：FRED VIXCLS 日收盘，NBER 衰退灰带使用 FRED USREC，按峰值次月至谷底月，而非实时衰退判定。两个系列均按 FRED 要求署名。
+- **参与面**：SEC EDGAR 申报的 RSP / IVV 三个月复合基金总回报差。标注最晚申报日及两只基金收益；快照单独更新。不是官方等权指数总回报差，也不是上涨家数。
+- **信用、估值和情绪**：Fed staff EBP、Chicago Fed NFCI、美国财政部实际利率、Robert Shiller 原始工作簿，以及纽约联储 SCE 股票预期表（按许可署名）。没有可以公开分发的 AAII 或盈利修正历史，明确留缺，不给代理指标换标签。
+- **历史事件**：VIX 收盘、C Fund 距 200 日线和组合筛选；后续回报为 C Fund 净值变化，不能与早先私人版的 SPX 价格回报直接比较。
 
-## 更新与验证
+## 自动更新和测试
 
-.github/workflows/pages.yml 每周一至周五 23:23 UTC、推送 main、或手动触发时构建和部署。不承诺供应商每天更新；第三方图表有自己的更新频率。官方 CSV 直接下载；无密钥，不抓站，不提交行情源原文件。构建依赖 Python 3.10+（仅标准库）和 curl。SEC 快照不会假装每日刷新，见下。
+GitHub Actions 每周一至周五 23:23 UTC、推送 main 或手动触发时重建；只读取可下载文件，无网页抓价。关键数据缺失时保留上次成功发布，选填序列失败会提示。需要 Python 3.10+、curl 和 Node.js。
 
 ```sh
+python -m pip install -r requirements.txt
+python data/sec_breadth.py --check
 python build.py --public --out public
 node smoke.cjs public/index.html
 ```
 
-可用 `--fixture DIRECTORY` 离线验证，目录应有同一官方渠道的 `ebp.csv`、`real-2003-2024.csv` 和逐年 `real-YYYY.csv`（2025 至当前）。Fed CSV 缺失或验证失败时，工作流不会覆盖上一次发布。财政部数据不可用时页面注明，不用错误数据替补。
+SEC 快照的更新：`python data/sec_breadth.py --append TICKER ACCESSION FILED_DATE` 补入已核实的 RSP 或 IVV 申报；联网前设置 SEC Fair Access 要求的 `SEC_USER_AGENT`（单位和联系人，不提交到仓库）。`python data/sec_breadth.py` 从已保存的申报字段离线重建。
 
-数据来源：Federal Reserve Board（Favara、Gilchrist、Lewis、Zakrajšek；staff research，不代表委员会意见）；美国财政部。VIX：Cboe © 2016，FRED 托管；实时 ETF 嵌入：TradingView。详情见看板各图。
-
-## 重建 SEC 广度快照
-
-`python data/sec_breadth.py --check` 核对已提交的逐披露记录与派生结果。
-`python data/sec_breadth.py` 离线重建；`--append TICKER ACCESSION FILED_DATE` 用官方 XML 补入已核实的 RSP 或 IVV 原始申报，再提交对应快照。联网时按 SEC Fair Access 设置 `SEC_USER_AGENT`（自己的机构和联系人；不要提交到公开仓库）。美国 SEC 允许再利用 EDGAR 公共申报的内容；这里保存的是必要的申报字段和出处，未复制整份文书。原始申报的最后可用日和对应的收益月份都会标出来。
-
-[SEC N-PORT 原始数据集](https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets) · [SEC EDGAR 网站使用说明](https://www.sec.gov/about/webmaster-frequently-asked-questions)
+主要原始数据： [FRTIB Share Price Data](https://catalog.data.gov/dataset/share-price-data) · [FRED VIXCLS](https://fred.stlouisfed.org/series/VIXCLS) · [FRED USREC](https://fred.stlouisfed.org/series/USREC) · [SEC N-PORT](https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets) · [Fed EBP](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html) · [Shiller](https://shillerdata.com/) · [NY Fed SCE](https://www.newyorkfed.org/microeconomics/sce)。

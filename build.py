@@ -1,5 +1,7 @@
 """Build the public Pages research dashboard from official CSV downloads only."""
 import argparse
+import concurrent.futures
+import sources as src
 import csv
 import datetime as dt
 import io
@@ -102,16 +104,59 @@ def main():
             breadth.append([date.isoformat(),round(value,4),filed.isoformat(),row["rsp_3m_pct"],row["ivv_3m_pct"]])
         if len(breadth)<40:
             raise ValueError("SEC breadth snapshot too short")
-    data={"ebp":credit,"real":sorted(yields.items()),"breadth":breadth,"generated":dt.datetime.now(dt.timezone.utc).isoformat()}
+    raw_breadth=values if breadth_path.exists() else []
+    def binload(name,url):
+        return (args.fixture/name).read_bytes() if args.fixture else src.binary(url)
+    def extra(name, loader, default):
+        try:return loader()
+        except Exception as exc:
+            print(name+" unavailable:",type(exc).__name__,str(exc)[:180])
+            return default
+    def daily_market():
+        try:
+            return src.tsp(binload("tsp.csv",src.TSP).decode("utf-8-sig")), "tsp"
+        except Exception as exc:
+            print("Official TSP file unavailable; checking its published CSV mirror:",type(exc).__name__)
+            return src.tsp(binload("tsp-mirror.csv",src.TSP_FILE_MIRROR).decode("utf-8-sig")), "tsp-mirror"
+    tasks={
+        "vix":lambda:src.fred(load("vix.csv",src.FRED+"VIXCLS"),"VIXCLS",8000),
+        "rec":lambda:src.recessions(src.fred(load("usrec.csv",src.FRED+"USREC"),"USREC",900)),
+        "nfci":lambda:src.fred(load("nfci.csv",src.FRED+"NFCICREDIT"),"NFCICREDIT",2000),
+        "sce":lambda:src.sentiment(binload("sce.xlsx",src.SCE)),
+        "shiller":lambda:src.shiller(binload("shiller.xls",src.SHILLER)),
+        "price":daily_market,
+    }
+    default={"vix":[],"rec":[],"nfci":[],"sce":[],"shiller":{},"price":([], "ivv")}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        jobs={k:pool.submit(extra,k,f,default[k]) for k,f in tasks.items()}
+        got={k:f.result() for k,f in jobs.items()}
+    if not got["vix"] or not got["rec"]:
+        raise SystemExit("VIX or NBER data unavailable; keep the last verified Pages version")
+    vix=got["vix"]
+    if (TODAY-dt.date.fromisoformat(vix[-1][0])).days>20:
+        raise SystemExit("VIX file stale; keep the last verified Pages version")
+    prices,kind=got["price"]
+    if not prices:
+        raise SystemExit("Daily C Fund data unavailable; preserve previous Pages release")
+    daily=True
+    m=src.market_rows(prices,daily)
+    start="1996-01-02"
+    end=max(vix[-1][0],m[-1][0])
+    events,bench=src.events(m,vix,daily,start)
+    data={"market":m,"start":start,"end":end,"market_kind":kind,"daily":daily,"recessions":got["rec"],
+          "series":{"vol":[p for p in vix if p[0]>=start],"ebp":credit,"real":sorted(yields.items()),
+                    "breadth":breadth,"nfci":got["nfci"],"sce":got["sce"],**got["shiller"]},
+          "events":events,"bench":bench,
+          "generated":dt.datetime.now(dt.timezone.utc).isoformat()}
     payload=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     template=(ROOT/"template.html").read_text(encoding="utf-8")
-    assert template.count("__DATA_PLACEHOLDER__")==1
+    assert template.count("__HISTORY__")==1
     args.out.mkdir(parents=True,exist_ok=True)
     tmp=args.out/"index.tmp"
-    tmp.write_text(template.replace("__DATA_PLACEHOLDER__",payload),encoding="utf-8")
+    tmp.write_text(template.replace("__HISTORY__",payload),encoding="utf-8")
     tmp.replace(args.out/"index.html")
-    for name in ("ebp","real"):
-        series=data[name]
+    print("market",kind,len(m),m[0],m[-1])
+    for name, series in data["series"].items():
         print(name,len(series),series[0] if series else "-",series[-1] if series else "-")
 
 if __name__=="__main__":
